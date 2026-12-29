@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Ingram</title>
+<meta name="description" content="Jack Ingram: Customer Success Manager at ConnX in Lancaster, PA. Data projects, a collectibles store, games and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------
+   Tokens: a 16-color fantasy-console palette.
+   Every color on the page comes from this list.
+------------------------------------------------------------ */
+:root{
+  --black:#000000;
+  --night:#1D2B53;      /* page background */
+  --cream:#FFF1E8;      /* text, window borders */
+  --grey:#C2C3C7;       /* secondary text */
+  --yellow:#FFEC27;     /* focus, highlights */
+
+  --data:#29ADFF;       /* blue   */
+  --business:#00E436;   /* green  */
+  --game:#FF004D;       /* red    */
+  --network:#FFA300;    /* orange */
+  --brand:#83769C;      /* lavender */
+
+  --px:4px;             /* one "pixel" of chrome */
+  --max:1100px;
+  --pixel:"Press Start 2P",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--cream);
+  font-family:"Pixelify Sans",system-ui,sans-serif;font-size:1.25rem;line-height:1.5;
+  background-color:var(--night);
+  /* sparse pixel stars */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF1E8' fill-opacity='.35'%3E%3Crect x='12' y='20' width='4' height='4'/%3E%3Crect x='96' y='44' width='4' height='4'/%3E%3Crect x='140' y='120' width='4' height='4'/%3E%3Crect x='52' y='132' width='4' height='4'/%3E%3C/g%3E%3Crect x='124' y='8' width='4' height='4' fill='%23FFEC27' fill-opacity='.5'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:var(--px) dashed var(--yellow);outline-offset:var(--px)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+h1,h2,h3{margin:0;font-family:var(--pixel);font-weight:400;line-height:1.3}
+h1{font-size:clamp(1.9rem,5.6vw,3.75rem);line-height:1.25;text-shadow:var(--px) var(--px) 0 var(--black)}
+h2{font-size:clamp(1.25rem,3vw,1.9rem);text-shadow:3px 3px 0 var(--black)}
+h3{font-size:.95rem;line-height:1.5}
+p{margin:0 0 1em;max-width:60ch}
+
+/* A classic menu window: cream frame, black fill, hard shadow */
+.window{
+  background:var(--black);border:var(--px) solid var(--cream);
+  box-shadow:0 0 0 var(--px) var(--black), calc(var(--px)*3) calc(var(--px)*3) 0 var(--px) var(--black);
+  padding:22px 24px;
+}
+
+/* ---------------- Nav ---------------- */
+nav{position:sticky;top:0;z-index:20;background:var(--black);border-bottom:var(--px) solid var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav .mark{font-family:var(--pixel);font-size:.9rem;text-decoration:none;color:var(--yellow)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-family:var(--pixel);font-size:.62rem}
+nav ul a{text-decoration:none;color:var(--grey)}
+nav ul a:hover{color:var(--cream)}
+nav ul a:hover::before{content:"▶ ";color:var(--yellow)}
+nav .mark{white-space:nowrap}
+@media (max-width:640px){nav ul{gap:12px;font-size:.5rem} nav ul li.hide-sm{display:none} nav .mark{font-size:.62rem}}
+
+/* ---------------- Buttons ---------------- */
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.btn{
+  display:inline-block;font-family:var(--pixel);font-size:.7rem;line-height:1;text-decoration:none;
+  padding:14px 18px;color:var(--black);background:var(--cream);
+  border:var(--px) solid var(--black);box-shadow:var(--px) var(--px) 0 var(--black);
+}
+.btn.primary{background:var(--network)}
+.btn:hover{background:var(--yellow)}
+.btn:active{transform:translate(var(--px),var(--px));box-shadow:none}
+
+/* ---------------- Hero ---------------- */
+.hero{padding:64px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .meta{font-family:var(--pixel);font-size:.62rem;color:var(--grey);margin:18px 0 26px}
+.dialog{position:relative;min-height:7.5em;font-size:1.3rem}
+.dialog .speaker{position:absolute;top:-18px;left:16px;font-family:var(--pixel);font-size:.6rem;
+  background:var(--black);color:var(--yellow);padding:4px 8px;border:var(--px) solid var(--cream)}
+.dialog p{margin:0;max-width:none}
+.dialog .next{display:inline-block;margin-left:6px;color:var(--yellow);visibility:hidden}
+.dialog.done .next{visibility:visible;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.hand{position:relative;height:400px}
+.hand .card{position:absolute;left:50%;top:24px;width:220px;margin-left:-110px;transform-origin:50% 120%;text-decoration:none}
+.hand .card:nth-child(1){transform:rotate(-12deg) translateX(-44px)}
+.hand .card:nth-child(2){transform:translateY(-14px)}
+.hand .card:nth-child(3){transform:rotate(12deg) translateX(44px)}
+.hand .card:hover{z-index:5}
+.hand .card:nth-child(1):hover{transform:rotate(-12deg) translateX(-44px) translateY(-16px)}
+.hand .card:nth-child(2):hover{transform:translateY(-30px)}
+.hand .card:nth-child(3):hover{transform:rotate(12deg) translateX(44px) translateY(-16px)}
+@media (max-width:860px){
+  .hero{padding:44px 0 56px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hand{height:320px;overflow:hidden;margin:0 -24px;padding:0 24px}
+  .hand .card{width:170px;margin-left:-85px}
+  .hand .card:nth-child(1),.hand .card:nth-child(1):hover{transform:rotate(-10deg) translateX(-26px)}
+  .hand .card:nth-child(3),.hand .card:nth-child(3):hover{transform:rotate(10deg) translateX(26px)}
+}
+
+/* ---------------- Card component ----------------
+   Notched corners come from clip-path; the hard shadow
+   comes from a drop-shadow filter on the wrapper. */
+.card{
+  --id:var(--data);
+  display:block;aspect-ratio:63/88;color:var(--black);
+  filter:drop-shadow(6px 6px 0 var(--black));
+}
+.card[data-id="data"]{--id:var(--data)}
+.card[data-id="business"]{--id:var(--business)}
+.card[data-id="game"]{--id:var(--game)}
+.card[data-id="brand"]{--id:var(--brand)}
+.card[data-id="network"]{--id:var(--network)}
+.frame{
+  height:100%;padding:10px;background:var(--id);
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,
+    100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,
+    8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),
+    0 8px,4px 8px,4px 4px,8px 4px);
+}
+.face{height:100%;display:flex;flex-direction:column;gap:8px;background:var(--cream);padding:8px;border:var(--px) solid var(--black);overflow:hidden}
+.namebar{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:7px 8px;background:var(--black);color:var(--cream);font-family:var(--pixel);font-size:.6rem;line-height:1.4}
+.pip{flex:none;width:12px;height:12px;background:var(--id);box-shadow:0 0 0 2px var(--black)}
+.namebar .pip{box-shadow:0 0 0 2px var(--cream)}
+.art{flex:1 1 48%;min-height:0;background:color-mix(in srgb,var(--id) 45%,var(--black));display:grid;place-items:center;border:var(--px) solid var(--black)}
+.art svg{width:56%;height:auto;max-height:80%}
+.typeline{padding:3px 8px;background:var(--id);font-family:var(--pixel);font-size:.5rem;line-height:1.7;border:2px solid var(--black)}
+.textbox{flex:1 1 38%;min-height:0;padding:2px 4px;font-size:1rem;line-height:1.3;overflow:hidden}
+.textbox p{margin:0}
+
+/* ---------------- Sections ---------------- */
+section{padding:72px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.section-head p{color:var(--grey);margin:12px 0 0}
+
+/* Quest log: a real sequence */
+.quests{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.quest{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+.quest .when{font-family:var(--pixel);font-size:.6rem;line-height:1.8;color:var(--grey);padding-top:26px;text-align:right}
+.quest .window{border-color:var(--id,var(--cream))}
+.quest .top{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
+.quest .org{color:var(--grey);margin:8px 0 12px}
+.quest ul{margin:0;padding:0;list-style:none}
+.quest ul li{padding-left:22px;position:relative;margin-bottom:8px}
+.quest ul li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;background:var(--id,var(--cream))}
+.badge{font-family:var(--pixel);font-size:.5rem;line-height:1;padding:6px 8px;white-space:nowrap;border:2px solid currentColor}
+.badge.active{color:var(--yellow)}
+.badge.done{color:var(--grey)}
+.todo{background:var(--yellow);color:var(--black);padding:0 4px}
+@media (max-width:700px){
+  .quest{grid-template-columns:1fr;gap:10px}
+  .quest .when{text-align:left;padding-top:0}
+}
+
+/* Binder */
+.filters{display:flex;flex-wrap:wrap;gap:12px}
+.filters button{font-family:var(--pixel);font-size:.55rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--black);color:var(--cream);border:var(--px) solid var(--cream)}
+.filters button[aria-pressed="true"]{background:var(--cream);color:var(--black)}
+.filters .pip{width:10px;height:10px}
+.binder{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px}
+.slot{perspective:1200px}
+.slot[hidden]{display:none}
+.flip{position:relative;aspect-ratio:63/88;transition:transform .5s steps(6);transform-style:preserve-3d}
+.slot.flipped .flip{transform:rotateY(180deg)}
+.flip > .card{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip > .card.back{transform:rotateY(180deg)}
+.back .detail{flex:1;overflow:auto;padding:2px 4px;font-size:1rem;line-height:1.35}
+.back .detail ul{margin:0 0 10px;padding:0;list-style:none}
+.back .detail li{padding-left:16px;position:relative;margin-bottom:6px}
+.back .detail li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:var(--black)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--pixel);font-size:.45rem;line-height:1;padding:5px 6px;background:var(--id);border:2px solid var(--black)}
+.links{display:flex;gap:10px;flex-wrap:wrap;padding:0 4px 2px}
+.links a{font-family:var(--pixel);font-size:.5rem;color:var(--black)}
+.flipbtn{margin-top:18px;width:100%;font-family:var(--pixel);font-size:.6rem;cursor:pointer;
+  padding:12px;color:var(--black);background:var(--cream);border:var(--px) solid var(--black);box-shadow:var(--px) var(--px) 0 var(--black)}
+.flipbtn:hover{background:var(--yellow)}
+.flipbtn:active{transform:translate(var(--px),var(--px));box-shadow:none}
+@media (max-width:560px){.binder{grid-template-columns:minmax(0,300px);justify-content:center}}
+
+/* Skills + side quests */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.two h2{margin-bottom:28px}
+#learning .two{margin-top:0}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:2px dashed color-mix(in srgb,var(--cream) 30%,var(--black))}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.list li:first-child{padding-top:0}
+.list .pip{margin-top:8px;box-shadow:0 0 0 2px var(--cream)}
+.list strong{display:block;font-weight:600}
+.list span.sub{color:var(--grey);font-size:1.05rem}
+.list .badge{margin-left:auto;margin-top:4px}
+
+.skills{margin-bottom:48px}
+.skills h2{margin-bottom:8px}
+.skills .hint{color:var(--grey);margin-bottom:24px}
+.skills dl{margin:0;display:grid;gap:16px}
+.skillrow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.skillrow dt{font-family:var(--pixel);font-size:.6rem;line-height:1.8;color:var(--yellow);padding-top:4px}
+.skillrow dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.skillrow dd span{font-size:1.05rem;padding:2px 10px;border:2px solid var(--cream)}
+@media (max-width:640px){.skillrow{grid-template-columns:1fr;gap:6px}}
+
+/* Contact */
+.contact .window{text-align:center;padding:48px 24px}
+.contact p{margin:20px auto 0}
+.contact .actions{justify-content:center}
+footer{padding:12px 0 48px;color:var(--grey);font-size:1rem;text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .slot.flipped .flip{transform:none}
+  .flip > .card.back{transform:none;visibility:hidden}
+  .slot.flipped .flip > .card.back{visibility:visible}
+  .slot.flipped .flip > .card.front{visibility:hidden}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">JACK INGRAM</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#learning">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Jack<br>Ingram</h1>
+        <p class="meta">Lancaster, Pennsylvania</p>
+        <div class="window dialog" id="dialog">
+          <span class="speaker">JACK</span>
+          <p><span id="typed"></span><span class="next" aria-hidden="true">▼</span></p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See projects</a>
+          <!-- TODO: add resume.pdf next to index.html -->
+          <a class="btn" href="resume.pdf">Resume</a>
+        </div>
+      </div>
+      <div class="hand" id="hand" aria-label="Featured projects"></div>
+    </div>
+  </header>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Quest log</h2>
+          <p>Work, school and volunteering.</p>
+        </div>
+      </div>
+      <ol class="quests" id="quests"></ol>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Card binder</h2>
+          <p>My projects. Tap a card to flip it.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="binder" id="binder"></div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS + INTERESTS ================= -->
+  <section id="learning">
+    <div class="wrap">
+      <div class="window skills">
+        <h2>Inventory</h2>
+        <p class="hint">Tools and languages I work with.</p>
+        <dl id="skillsList"></dl>
+      </div>
+    </div>
+    <div class="wrap two">
+      <div class="window">
+        <h2>Training</h2>
+        <ul class="list" id="learningList"></ul>
+      </div>
+      <div class="window">
+        <h2>Side quests</h2>
+        <ul class="list" id="interestList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="window">
+        <h2>Continue?</h2>
+        <p>Email is the fastest way to reach me. I usually reply within a day.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:jack22ingram@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/jackaingram/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/JackIngram22" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by hand in Lancaster, PA. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* =============================================================
+   EDIT YOUR CONTENT HERE.
+   Everything on the page is generated from these lists.
+   identity: data | business | game | brand | network
+============================================================= */
+
+const INTRO = "I help customers get the most out of ConnX’s managed services. I work with data, from SQL databases to cloud pipelines, and I’ve run my own resale business since 2017.";
+
+const EXPERIENCE = [
+  {
+    when: "Jun 2026 – now",
+    title: "Customer Success Manager",
+    org: "ConnX, Plainsboro, NJ",
+    identity: "network",
+    active: true,
+    points: [
+      "Manage customer relationships for a managed services provider covering contact center, unified communications, and OT and IoT security.",
+      // TODO (optional): add a result with a number, e.g. "Onboarded X accounts"
+    ]
+  },
+  {
+    when: "Dec 2017 – now",
+    title: "Owner and Operator",
+    org: "JAING Sales",
+    identity: "business",
+    active: true,
+    points: [
+      "Run a multi-platform resale business with $100K+ in yearly revenue, handling fulfillment, pricing and customer service.",
+      "Built Excel inventory and sales tracking for 500+ SKUs, with live views of stock, margins and demand.",
+      "Use sales forecasting to guide buying, cutting overstock and improving cash flow.",
+      "Negotiate high-volume deals and manage shipping with suppliers and buyers across the country."
+    ]
+  },
+  {
+    when: "May 2025 – Feb 2026",
+    title: "IT Support Center Intern",
+    org: "Fulton Bank",
+    identity: "data",
+    points: [
+      "Resolved Windows, Outlook, Citrix and core banking application issues for branch and corporate staff.",
+      "Managed Active Directory accounts, including setup, MFA enrollment, access requests and security compliance checks.",
+      "Owned tickets from triage to resolution, with documentation that kept audit trails accurate."
+    ]
+  },
+  {
+    when: "Dec 2025",
+    title: "B.B.A. Management Information Systems",
+    org: "Temple University, minor in Information Science and Technology",
+    identity: "brand",
+    points: [
+      "Coursework in database management, data analytics, data science, cloud architecture and web service programming.",
+      "Captain of Temple Men’s Lacrosse, leading team operations, scheduling and performance strategy.",
+      "Member of the Association for Information Systems."
+    ]
+  },
+  {
+    when: "May – Aug 2024",
+    title: "Assistant Project Manager Intern",
+    org: "The Exterior Company",
+    identity: "brand",
+    points: [
+      "Coordinated several crews and timelines across residential and commercial jobs, fixing schedule conflicts as they came up.",
+      "Logged client updates and project milestones in the CRM and pulled status reports for management.",
+      "Ran quality inspections across active job sites to cut down on rework."
+    ]
+  },
+  {
+    when: "2020 – 2023",
+    title: "Volunteer",
+    org: "Strasburg Heisler Library and Strasburg Jaycee Park",
+    identity: "brand",
+    points: [
+      "Digitized library records and kept tracking systems up to date so resources were easier to find.",
+      "Coordinated community events and facility logistics at a busy public park."
+    ]
+  }
+];
+
+const PROJECTS = [
+  {
+    name: "The Mana Desk",
+    identity: "data",
+    type: "Data pipeline, Python",
+    art: "chart",
+    blurb: "Tracks Magic: The Gathering card prices over time using the Scryfall API.",
+    details: [
+      "Scheduled GitHub Actions jobs pull daily prices and store the history.",
+      "Grew from a price tracker into a full data engineering portfolio pipeline.",
+      "Front end shows price movement for cards you follow."
+    ],
+    tags: ["Python", "GitHub Actions", "Scryfall API"],
+    links: [{label:"Live site", href:"#"}, {label:"Code", href:"#"}],
+    featured: true
+  },
+  {
+    name: "Oracle Cloud Database",
+    identity: "data",
+    type: "Database design, SQL",
+    art: "db",
+    blurb: "A relational database I designed and deployed on Oracle Cloud Infrastructure.",
+    details: [
+      "Modeled normalized schemas from scratch.",
+      "Wrote complex SQL queries for data retrieval and reporting."
+    ],
+    tags: ["Oracle Cloud", "SQL", "Data modeling"],
+    links: []
+  },
+  {
+    name: "AWS Data Workflow",
+    identity: "data",
+    type: "Cloud pipeline, AWS",
+    art: "cloud",
+    blurb: "An end-to-end data workflow built from AWS services.",
+    details: [
+      "S3 for storage and RDS for managed databases.",
+      "Glue for ETL and Redshift for analytical queries.",
+      "Python scripts for cleaning and transforming data."
+    ],
+    tags: ["S3", "Glue", "Redshift", "Python"],
+    links: []
+  },
+  {
+    name: "KPI Dashboards",
+    identity: "data",
+    type: "Analytics, Tableau",
+    art: "bars",
+    blurb: "Tableau dashboards that turn raw business data into clear KPIs.",
+    details: [
+      "Visualized key business metrics for stakeholder review.",
+      "Built on cleaned data from SQL and Python."
+    ],
+    tags: ["Tableau", "SQL", "Python"],
+    links: []
+  },
+  {
+    name: "My eBay Store",
+    identity: "business",
+    type: "Online store, Owner",
+    art: "bag",
+    blurb: "I buy and sell LEGO, trading cards, graded slabs, sneakers and apparel.",
+    details: [
+      "Part of JAING Sales, my resale business since 2017.",
+      "$100K+ in yearly revenue across 500+ SKUs.",
+      "Built a reseller inventory app with market pricing and automatic listing drafts.",
+      "Ships most orders the same business day."
+    ],
+    tags: ["E-commerce", "Pricing", "Branding"],
+    links: [{label:"eBay store", href:"https://www.ebay.com/str/jaingsales"}, {label:"TCGplayer", href:"#"}],  // TODO: TCGplayer URL
+    featured: true
+  },
+  {
+    name: "Prophet",
+    identity: "game",
+    type: "Video game, Unity",
+    art: "bolt",
+    blurb: "Survival defense roguelike, choose your God and lead your civilization to salvation.",
+    details: [
+      "Five playable commanders: Ares, Athena, Thor, Gaia and Hades.",
+      "Divine Favor carries progress between runs.",
+      "Currently in development."
+    ],
+    tags: ["Unity", "C#", "Game design"],
+    links: [],
+    featured: true
+  }
+];
+
+const LEARNING = [
+  { name:"Cisco CCNA", sub:"Networking fundamentals for ConnX’s world", status:"Studying", identity:"network" },
+  { name:"IBM Data Engineering Certificate", sub:"Pipelines, ETL and databases", status:"In progress", identity:"data" },
+  { name:"AWS Cloud Practitioner", sub:"Cloud basics", status:"Up next", identity:"data" },
+  { name:"Google Analytics for Beginners", sub:"Google", status:"Earned", identity:"data", done:true },
+  { name:"OSHA 10-Hour", sub:"Workplace safety", status:"Earned", identity:"brand", done:true }
+];
+
+const SKILLS = [
+  { group:"Databases", items:["Oracle Cloud DB","Oracle SQL","MySQL","SQL Server","MongoDB"] },
+  { group:"Cloud", items:["AWS EC2","S3","RDS","Lambda","Glue","Redshift","IAM","Azure"] },
+  { group:"Languages", items:["SQL","Python","Java","JavaScript","C","C#","HTML/CSS"] },
+  { group:"Analytics", items:["Tableau","Google Analytics","Excel"] },
+  { group:"Tools", items:["Salesforce","Active Directory","Citrix","Unity","Godot"] }
+];
+
+const INTERESTS = [
+  { name:"Magic: The Gathering", sub:"Mostly Commander, some Modern deck brewing", identity:"game" },
+  { name:"Riftbound", sub:"A newer trading card game I play", identity:"game" },
+  { name:"Lacrosse", sub:"Captained the men’s team at Temple", identity:"brand" },
+  { name:"LEGO", sub:"Building, collecting and tracking set values", identity:"business" },
+  { name:"Graded cards", sub:"Collecting and trading slabs", identity:"business" }
+];
+
+const IDENTITIES = {
+  data:{label:"Data"}, business:{label:"Business"}, game:{label:"Games"},
+  brand:{label:"Brand"}, network:{label:"IT and security"}
+};
+
+/* ---------- Pixel sprites: one character per pixel ----------
+   w = cream, y = yellow, . = empty  */
+const SPRITES = {
+  chart: [
+    "......wwww",
+    "........ww",
+    ".......w.w",
+    "......w...",
+    ".y...w....",
+    "y.y.w.....",
+    "...y......",
+    "..........",
+    "wwwwwwwwww",
+    ".........."
+  ],
+  bag: [
+    "...wwww...",
+    "..w....w..",
+    "..w....w..",
+    "wwwwwwwwww",
+    "w........w",
+    "w...yy...w",
+    "w..yyyy..w",
+    "w...yy...w",
+    "w........w",
+    "wwwwwwwwww"
+  ],
+  db: [
+    "..wwwwww..",
+    ".w......w.",
+    ".wwwwwwww.",
+    ".w......w.",
+    ".wwwwwwww.",
+    ".w..yy..w.",
+    ".wwwwwwww.",
+    ".w......w.",
+    "..wwwwww..",
+    ".........."
+  ],
+  cloud: [
+    "....www...",
+    "...w...w..",
+    ".www....w.",
+    "w.......ww",
+    "w........w",
+    ".wwwwwwww.",
+    "....yy....",
+    "..yyyyyy..",
+    "...yyyy...",
+    "....yy...."
+  ],
+  bars: [
+    "..........",
+    ".......yy.",
+    ".......yy.",
+    "....ww.yy.",
+    "....ww.yy.",
+    ".ww.ww.yy.",
+    ".ww.ww.yy.",
+    ".ww.ww.yy.",
+    "wwwwwwwwww",
+    ".........."
+  ],
+  bolt: [
+    ".....yyy..",
+    "....yyy...",
+    "...yyy....",
+    "..yyyyyy..",
+    "....yyy...",
+    "...yyy....",
+    "..yyw.....",
+    ".yw.......",
+    "w.........",
+    ".........."
+  ]
+};
+const SPRITE_COLORS = { w:"#FFF1E8", y:"#FFEC27" };
+function sprite(name){
+  const rows = SPRITES[name]; if (!rows) return "";
+  let r = "";
+  rows.forEach((row,y) => [...row].forEach((c,x) => { if (SPRITE_COLORS[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${SPRITE_COLORS[c]}"/>`; }));
+  return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+/* Highlights anything still marked TODO so it is easy to spot before publishing */
+const mark = s => { const t = esc(s); return t.startsWith("TODO") ? `<span class="todo">${t}</span>` : t; };
+
+function frontFace(p){
+  return `<div class="frame"><div class="face">
+    <div class="namebar"><span>${esc(p.name)}</span><span class="pip" aria-hidden="true"></span></div>
+    <div class="art">${sprite(p.art)}</div>
+    <div class="typeline">${esc(p.type)}</div>
+    <div class="textbox"><p>${esc(p.blurb)}</p></div>
+  </div></div>`;
+}
+
+/* ---------- Hero: dialog box types itself out once ---------- */
+const typed = document.getElementById("typed");
+const dialog = document.getElementById("dialog");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+dialog.setAttribute("aria-label", INTRO);
+if (reduce) { typed.textContent = INTRO; dialog.classList.add("done"); }
+else {
+  let i = 0;
+  const tick = () => {
+    typed.textContent = INTRO.slice(0, ++i);
+    if (i < INTRO.length) setTimeout(tick, 28); else dialog.classList.add("done");
+  };
+  setTimeout(tick, 400);
+}
+
+document.getElementById("hand").innerHTML = PROJECTS.filter(p => p.featured).slice(0,3).map(p =>
+  `<a class="card" data-id="${p.identity}" href="#card-${slug(p.name)}" aria-label="${esc(p.name)}">${frontFace(p)}</a>`
+).join("");
+
+/* ---------- Quest log ---------- */
+document.getElementById("quests").innerHTML = EXPERIENCE.map(e => `
+  <li class="quest" style="--id:var(--${e.identity})">
+    <div class="when">${mark(e.when)}</div>
+    <div class="window">
+      <div class="top">
+        <h3>${mark(e.title)}</h3>
+        <span class="badge ${e.active ? "active" : "done"}">${e.active ? "Active" : "Complete"}</span>
+      </div>
+      <p class="org">${esc(e.org)}</p>
+      ${e.points.length ? `<ul>${e.points.map(x => `<li>${mark(x)}</li>`).join("")}</ul>` : ""}
+    </div>
+  </li>`).join("");
+
+/* ---------- Binder ---------- */
+const binder = document.getElementById("binder");
+const linkTag = l => `<a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`;
+binder.innerHTML = PROJECTS.map(p => {
+  const id = slug(p.name);
+  return `<div class="slot" id="card-${id}" data-identity="${p.identity}">
+    <div class="flip">
+      <div class="card front" data-id="${p.identity}">${frontFace(p)}</div>
+      <div class="card back" data-id="${p.identity}">
+        <div class="frame"><div class="face">
+          <div class="namebar"><span>${esc(p.name)}</span><span class="pip" aria-hidden="true"></span></div>
+          <div class="detail">
+            <ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+            <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+          </div>
+          ${p.links.length ? `<div class="links">${p.links.map(linkTag).join("")}</div>` : ""}
+        </div></div>
+      </div>
+    </div>
+    <button class="flipbtn" aria-expanded="false" aria-controls="card-${id}">Flip card</button>
+  </div>`;
+}).join("");
+
+binder.addEventListener("click", e => {
+  const slot = e.target.closest(".slot");
+  if (!slot || e.target.closest("a")) return;   // let links work normally
+  const open = slot.classList.toggle("flipped");
+  slot.querySelector(".flipbtn").setAttribute("aria-expanded", open);
+});
+
+/* Opening a card from the hero flips it to its details */
+window.addEventListener("hashchange", () => {
+  const slot = document.querySelector(location.hash + ".slot");
+  if (slot && !slot.classList.contains("flipped")) slot.querySelector(".flipbtn").click();
+});
+
+/* ---------- Filters ---------- */
+const used = [...new Set(PROJECTS.map(p => p.identity))];
+const filters = document.getElementById("filters");
+filters.innerHTML = `<button aria-pressed="true" data-f="all">All</button>` +
+  used.map(k => `<button aria-pressed="false" data-f="${k}"><span class="pip" style="--id:var(--${k})"></span>${IDENTITIES[k].label}</button>`).join("");
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".slot").forEach(s => s.hidden = b.dataset.f !== "all" && s.dataset.identity !== b.dataset.f);
+});
+
+/* ---------- Lists ---------- */
+document.getElementById("learningList").innerHTML = LEARNING.map(l =>
+  `<li><span class="pip" style="--id:var(--${l.identity})" aria-hidden="true"></span>
+   <div><strong>${esc(l.name)}</strong><span class="sub">${esc(l.sub)}</span></div>
+   <span class="badge ${l.done ? "done" : "active"}">${esc(l.status)}</span></li>`).join("");
+document.getElementById("skillsList").innerHTML = SKILLS.map(g =>
+  `<div class="skillrow"><dt>${esc(g.group)}</dt><dd>${g.items.map(i => `<span>${esc(i)}</span>`).join("")}</dd></div>`).join("");
+document.getElementById("interestList").innerHTML = INTERESTS.map(l =>
+  `<li><span class="pip" style="--id:var(--${l.identity})" aria-hidden="true"></span>
+   <div><strong>${esc(l.name)}</strong><span class="sub">${esc(l.sub)}</span></div></li>`).join("");
+</script>
+</body>
+</html>
