@@ -76,6 +76,7 @@ nav .mark{white-space:nowrap}
 }
 .btn.primary{background:var(--network)}
 .btn:hover{background:var(--yellow)}
+.contact .addr{color:var(--yellow);font-weight:600;word-break:break-all}
 .btn:active{transform:translate(var(--px),var(--px));box-shadow:none}
 
 /* ---------------- Hero ---------------- */
@@ -165,7 +166,7 @@ section{padding:72px 0}
 
 /* Binder */
 .filters{display:flex;flex-wrap:wrap;gap:12px}
-.filters button{font-family:var(--pixel);font-size:.55rem;cursor:pointer;
+.filters button{font-family:var(--pixel);font-size:.55rem;
   display:inline-flex;align-items:center;gap:10px;padding:10px 12px;
   background:var(--black);color:var(--cream);border:var(--px) solid var(--cream)}
 .filters button[aria-pressed="true"]{background:var(--cream);color:var(--black)}
@@ -185,7 +186,7 @@ section{padding:72px 0}
 .tags span{font-family:var(--pixel);font-size:.45rem;line-height:1;padding:5px 6px;background:var(--id);border:2px solid var(--black)}
 .links{display:flex;gap:10px;flex-wrap:wrap;padding:0 4px 2px}
 .links a{font-family:var(--pixel);font-size:.5rem;color:var(--black)}
-.flipbtn{margin-top:18px;width:100%;font-family:var(--pixel);font-size:.6rem;cursor:pointer;
+.flipbtn{margin-top:18px;width:100%;font-family:var(--pixel);font-size:.6rem;
   padding:12px;color:var(--black);background:var(--cream);border:var(--px) solid var(--black);box-shadow:var(--px) var(--px) 0 var(--black)}
 .flipbtn:hover{background:var(--yellow)}
 .flipbtn:active{transform:translate(var(--px),var(--px));box-shadow:none}
@@ -214,6 +215,33 @@ section{padding:72px 0}
 .skillrow dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .skillrow dd span{font-size:1.05rem;padding:2px 10px;border:2px solid var(--cream)}
 @media (max-width:640px){.skillrow{grid-template-columns:1fr;gap:6px}}
+
+/* Pixel sword cursor (mouse only; phones don't show cursors) */
+@media (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><g fill='%23000'><rect x='1' y='2' width='1' height='1'/><rect x='2' y='1' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='6' y='4' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='7' y='5' width='1' height='1'/><rect x='7' y='8' width='1' height='1'/><rect x='8' y='6' width='1' height='1'/><rect x='8' y='9' width='1' height='1'/><rect x='8' y='13' width='1' height='1'/><rect x='9' y='7' width='1' height='1'/><rect x='9' y='10' width='1' height='1'/><rect x='9' y='12' width='1' height='1'/><rect x='9' y='14' width='1' height='1'/><rect x='10' y='8' width='1' height='1'/><rect x='10' y='11' width='1' height='1'/><rect x='10' y='13' width='1' height='1'/><rect x='11' y='9' width='1' height='1'/><rect x='11' y='12' width='1' height='1'/><rect x='12' y='9' width='1' height='1'/><rect x='12' y='11' width='1' height='1'/><rect x='12' y='13' width='1' height='1'/><rect x='13' y='8' width='1' height='1'/><rect x='13' y='10' width='1' height='1'/><rect x='13' y='12' width='1' height='1'/><rect x='13' y='14' width='1' height='1'/><rect x='14' y='9' width='1' height='1'/><rect x='14' y='13' width='1' height='1'/><rect x='14' y='15' width='1' height='1'/><rect x='15' y='14' width='1' height='1'/></g><g fill='%23C2C3C7'><rect x='3' y='2' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/><rect x='8' y='7' width='1' height='1'/><rect x='9' y='8' width='1' height='1'/><rect x='10' y='9' width='1' height='1'/><rect x='11' y='10' width='1' height='1'/></g><g fill='%23FFF1E8'><rect x='2' y='2' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='5' y='5' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='7' y='7' width='1' height='1'/><rect x='8' y='8' width='1' height='1'/><rect x='9' y='9' width='1' height='1'/><rect x='10' y='10' width='1' height='1'/></g><g fill='%23FFEC27'><rect x='9' y='13' width='1' height='1'/><rect x='10' y='12' width='1' height='1'/><rect x='11' y='11' width='1' height='1'/><rect x='12' y='10' width='1' height='1'/><rect x='13' y='9' width='1' height='1'/><rect x='14' y='14' width='1' height='1'/></g><g fill='%23AB5236'><rect x='12' y='12' width='1' height='1'/><rect x='13' y='13' width='1' height='1'/></g></svg>") 4 4,crosshair}
+  a,button,.slot .flip{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><g fill='%23000'><rect x='1' y='2' width='1' height='1'/><rect x='2' y='1' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='6' y='4' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='7' y='5' width='1' height='1'/><rect x='7' y='8' width='1' height='1'/><rect x='8' y='6' width='1' height='1'/><rect x='8' y='9' width='1' height='1'/><rect x='8' y='13' width='1' height='1'/><rect x='9' y='7' width='1' height='1'/><rect x='9' y='10' width='1' height='1'/><rect x='9' y='12' width='1' height='1'/><rect x='9' y='14' width='1' height='1'/><rect x='10' y='8' width='1' height='1'/><rect x='10' y='11' width='1' height='1'/><rect x='10' y='13' width='1' height='1'/><rect x='11' y='9' width='1' height='1'/><rect x='11' y='12' width='1' height='1'/><rect x='12' y='9' width='1' height='1'/><rect x='12' y='11' width='1' height='1'/><rect x='12' y='13' width='1' height='1'/><rect x='13' y='8' width='1' height='1'/><rect x='13' y='10' width='1' height='1'/><rect x='13' y='12' width='1' height='1'/><rect x='13' y='14' width='1' height='1'/><rect x='14' y='9' width='1' height='1'/><rect x='14' y='13' width='1' height='1'/><rect x='14' y='15' width='1' height='1'/><rect x='15' y='14' width='1' height='1'/></g><g fill='%23C2C3C7'><rect x='3' y='2' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/><rect x='8' y='7' width='1' height='1'/><rect x='9' y='8' width='1' height='1'/><rect x='10' y='9' width='1' height='1'/><rect x='11' y='10' width='1' height='1'/></g><g fill='%23FFEC27'><rect x='2' y='2' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='5' y='5' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='7' y='7' width='1' height='1'/><rect x='8' y='8' width='1' height='1'/><rect x='9' y='9' width='1' height='1'/><rect x='9' y='13' width='1' height='1'/><rect x='10' y='10' width='1' height='1'/><rect x='10' y='12' width='1' height='1'/><rect x='11' y='11' width='1' height='1'/><rect x='12' y='10' width='1' height='1'/><rect x='13' y='9' width='1' height='1'/><rect x='14' y='14' width='1' height='1'/></g><g fill='%23AB5236'><rect x='12' y='12' width='1' height='1'/><rect x='13' y='13' width='1' height='1'/></g></svg>") 4 4,pointer}
+}
+/* The live sword: a drawn element that follows the mouse and swings on click.
+   The tip sits at (10px,10px); it pivots at the grip (30px,30px). */
+html.sword-on, html.sword-on *{cursor:none!important}
+#sword{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:200;
+  transform-origin:30px 30px;display:none}
+html.sword-on #sword{display:block}
+#sword svg{position:absolute;inset:0;width:100%;height:100%}
+#sword .gold{visibility:hidden}
+#sword.hot .gold{visibility:visible}
+#sword.hot .plain{visibility:hidden}
+#sword.swing{animation:swing .3s steps(6) both}
+@keyframes swing{
+  0%{rotate:0deg}
+  25%{rotate:50deg}
+  65%{rotate:-75deg}
+  100%{rotate:0deg}
+}
+.slash{position:fixed;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none;z-index:199;
+  animation:slash .22s steps(3) .08s both}
+.slash svg{width:100%;height:100%;display:block}
+@keyframes slash{from{opacity:1}to{opacity:0}}
 
 /* Contact */
 .contact .window{text-align:center;padding:48px 24px}
@@ -318,9 +346,10 @@ footer{padding:12px 0 48px;color:var(--grey);font-size:1rem;text-align:center}
     <div class="wrap">
       <div class="window">
         <h2>Continue?</h2>
-        <p>Email is the fastest way to reach me. I usually reply within a day.</p>
+        <p>Email is the fastest way to reach me: <strong class="addr">jack22ingram@gmail.com</strong>. I usually reply within a day.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:jack22ingram@gmail.com">Email me</a>
+          <button class="btn" id="copyEmail" type="button">Copy email</button>
           <a class="btn" href="https://www.linkedin.com/in/jackaingram/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/JackIngram22" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -718,6 +747,41 @@ document.getElementById("skillsList").innerHTML = SKILLS.map(g =>
 document.getElementById("interestList").innerHTML = INTERESTS.map(l =>
   `<li><span class="pip" style="--id:var(--${l.identity})" aria-hidden="true"></span>
    <div><strong>${esc(l.name)}</strong><span class="sub">${esc(l.sub)}</span></div></li>`).join("");
+/* ---------- Copy email (for visitors without a mail app set up) ---------- */
+const copyBtn = document.getElementById("copyEmail");
+copyBtn.addEventListener("click", async () => {
+  const addr = "jack22ingram@gmail.com";
+  try { await navigator.clipboard.writeText(addr); copyBtn.textContent = "Copied!"; }
+  catch { copyBtn.textContent = addr; }
+  setTimeout(() => copyBtn.textContent = "Copy email", 2000);
+});
+/* ---------- Live sword cursor (mouse only, skipped for reduced motion) ----------
+   If this doesn't run, the CSS sword cursor above still shows. */
+if (matchMedia("(pointer:fine)").matches && !reduce) {
+  const sword = document.createElement("div");
+  sword.id = "sword"; sword.setAttribute("aria-hidden","true");
+  sword.innerHTML = `<svg class='plain' viewBox='0 0 16 16' shape-rendering='crispEdges'><g fill='#000'><rect x='1' y='2' width='1' height='1'/><rect x='2' y='1' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='6' y='4' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='7' y='5' width='1' height='1'/><rect x='7' y='8' width='1' height='1'/><rect x='8' y='6' width='1' height='1'/><rect x='8' y='9' width='1' height='1'/><rect x='8' y='13' width='1' height='1'/><rect x='9' y='7' width='1' height='1'/><rect x='9' y='10' width='1' height='1'/><rect x='9' y='12' width='1' height='1'/><rect x='9' y='14' width='1' height='1'/><rect x='10' y='8' width='1' height='1'/><rect x='10' y='11' width='1' height='1'/><rect x='10' y='13' width='1' height='1'/><rect x='11' y='9' width='1' height='1'/><rect x='11' y='12' width='1' height='1'/><rect x='12' y='9' width='1' height='1'/><rect x='12' y='11' width='1' height='1'/><rect x='12' y='13' width='1' height='1'/><rect x='13' y='8' width='1' height='1'/><rect x='13' y='10' width='1' height='1'/><rect x='13' y='12' width='1' height='1'/><rect x='13' y='14' width='1' height='1'/><rect x='14' y='9' width='1' height='1'/><rect x='14' y='13' width='1' height='1'/><rect x='14' y='15' width='1' height='1'/><rect x='15' y='14' width='1' height='1'/></g><g fill='#FFF1E8'><rect x='2' y='2' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='5' y='5' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='7' y='7' width='1' height='1'/><rect x='8' y='8' width='1' height='1'/><rect x='9' y='9' width='1' height='1'/><rect x='10' y='10' width='1' height='1'/></g><g fill='#C2C3C7'><rect x='3' y='2' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/><rect x='8' y='7' width='1' height='1'/><rect x='9' y='8' width='1' height='1'/><rect x='10' y='9' width='1' height='1'/><rect x='11' y='10' width='1' height='1'/></g><g fill='#FFEC27'><rect x='9' y='13' width='1' height='1'/><rect x='10' y='12' width='1' height='1'/><rect x='11' y='11' width='1' height='1'/><rect x='12' y='10' width='1' height='1'/><rect x='13' y='9' width='1' height='1'/><rect x='14' y='14' width='1' height='1'/></g><g fill='#AB5236'><rect x='12' y='12' width='1' height='1'/><rect x='13' y='13' width='1' height='1'/></g></svg><svg class='gold' viewBox='0 0 16 16' shape-rendering='crispEdges'><g fill='#000'><rect x='1' y='2' width='1' height='1'/><rect x='2' y='1' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='6' y='4' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='7' y='5' width='1' height='1'/><rect x='7' y='8' width='1' height='1'/><rect x='8' y='6' width='1' height='1'/><rect x='8' y='9' width='1' height='1'/><rect x='8' y='13' width='1' height='1'/><rect x='9' y='7' width='1' height='1'/><rect x='9' y='10' width='1' height='1'/><rect x='9' y='12' width='1' height='1'/><rect x='9' y='14' width='1' height='1'/><rect x='10' y='8' width='1' height='1'/><rect x='10' y='11' width='1' height='1'/><rect x='10' y='13' width='1' height='1'/><rect x='11' y='9' width='1' height='1'/><rect x='11' y='12' width='1' height='1'/><rect x='12' y='9' width='1' height='1'/><rect x='12' y='11' width='1' height='1'/><rect x='12' y='13' width='1' height='1'/><rect x='13' y='8' width='1' height='1'/><rect x='13' y='10' width='1' height='1'/><rect x='13' y='12' width='1' height='1'/><rect x='13' y='14' width='1' height='1'/><rect x='14' y='9' width='1' height='1'/><rect x='14' y='13' width='1' height='1'/><rect x='14' y='15' width='1' height='1'/><rect x='15' y='14' width='1' height='1'/></g><g fill='#FFEC27'><rect x='2' y='2' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='5' y='5' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='7' y='7' width='1' height='1'/><rect x='8' y='8' width='1' height='1'/><rect x='9' y='9' width='1' height='1'/><rect x='9' y='13' width='1' height='1'/><rect x='10' y='10' width='1' height='1'/><rect x='10' y='12' width='1' height='1'/><rect x='11' y='11' width='1' height='1'/><rect x='12' y='10' width='1' height='1'/><rect x='13' y='9' width='1' height='1'/><rect x='14' y='14' width='1' height='1'/></g><g fill='#C2C3C7'><rect x='3' y='2' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/><rect x='8' y='7' width='1' height='1'/><rect x='9' y='8' width='1' height='1'/><rect x='10' y='9' width='1' height='1'/><rect x='11' y='10' width='1' height='1'/></g><g fill='#AB5236'><rect x='12' y='12' width='1' height='1'/><rect x='13' y='13' width='1' height='1'/></g></svg>`;
+  document.body.appendChild(sword);
+  const SLASH = `<svg viewBox='0 0 28 28' shape-rendering='crispEdges'><g fill='#FFF1E8'><rect x='2' y='11' width='1' height='1'/><rect x='2' y='12' width='1' height='1'/><rect x='2' y='13' width='1' height='1'/><rect x='2' y='14' width='1' height='1'/><rect x='2' y='15' width='1' height='1'/><rect x='2' y='16' width='1' height='1'/><rect x='2' y='17' width='1' height='1'/><rect x='3' y='8' width='1' height='1'/><rect x='3' y='9' width='1' height='1'/><rect x='3' y='10' width='1' height='1'/><rect x='3' y='11' width='1' height='1'/><rect x='3' y='12' width='1' height='1'/><rect x='3' y='13' width='1' height='1'/><rect x='3' y='14' width='1' height='1'/><rect x='3' y='15' width='1' height='1'/><rect x='3' y='16' width='1' height='1'/><rect x='3' y='17' width='1' height='1'/><rect x='3' y='18' width='1' height='1'/><rect x='3' y='19' width='1' height='1'/><rect x='3' y='20' width='1' height='1'/><rect x='4' y='7' width='1' height='1'/><rect x='4' y='8' width='1' height='1'/><rect x='4' y='9' width='1' height='1'/><rect x='4' y='10' width='1' height='1'/><rect x='4' y='17' width='1' height='1'/><rect x='4' y='18' width='1' height='1'/><rect x='4' y='19' width='1' height='1'/><rect x='4' y='20' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='5' y='7' width='1' height='1'/><rect x='5' y='8' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='7' y='4' width='1' height='1'/><rect x='7' y='5' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/><rect x='8' y='3' width='1' height='1'/><rect x='8' y='4' width='1' height='1'/><rect x='8' y='5' width='1' height='1'/><rect x='9' y='3' width='1' height='1'/><rect x='9' y='4' width='1' height='1'/><rect x='10' y='3' width='1' height='1'/><rect x='10' y='4' width='1' height='1'/><rect x='11' y='2' width='1' height='1'/><rect x='11' y='3' width='1' height='1'/><rect x='11' y='4' width='1' height='1'/><rect x='12' y='2' width='1' height='1'/><rect x='12' y='3' width='1' height='1'/><rect x='13' y='2' width='1' height='1'/><rect x='13' y='3' width='1' height='1'/><rect x='14' y='2' width='1' height='1'/><rect x='14' y='3' width='1' height='1'/><rect x='15' y='2' width='1' height='1'/><rect x='15' y='3' width='1' height='1'/><rect x='16' y='2' width='1' height='1'/><rect x='16' y='3' width='1' height='1'/></g><g fill='#FFEC27'><rect x='4' y='11' width='1' height='1'/><rect x='4' y='12' width='1' height='1'/><rect x='4' y='13' width='1' height='1'/><rect x='4' y='14' width='1' height='1'/><rect x='4' y='15' width='1' height='1'/><rect x='4' y='16' width='1' height='1'/><rect x='5' y='9' width='1' height='1'/><rect x='5' y='10' width='1' height='1'/><rect x='5' y='11' width='1' height='1'/><rect x='5' y='17' width='1' height='1'/><rect x='5' y='18' width='1' height='1'/><rect x='5' y='19' width='1' height='1'/><rect x='6' y='8' width='1' height='1'/><rect x='6' y='9' width='1' height='1'/><rect x='7' y='7' width='1' height='1'/><rect x='8' y='6' width='1' height='1'/><rect x='9' y='5' width='1' height='1'/><rect x='9' y='6' width='1' height='1'/><rect x='10' y='5' width='1' height='1'/><rect x='11' y='5' width='1' height='1'/><rect x='12' y='4' width='1' height='1'/><rect x='13' y='4' width='1' height='1'/><rect x='14' y='4' width='1' height='1'/><rect x='15' y='4' width='1' height='1'/><rect x='16' y='4' width='1' height='1'/></g></svg>`;
+  let x = -100, y = -100, queued = false;
+  const place = () => { sword.style.translate = (x - 10) + "px " + (y - 10) + "px"; queued = false; };
+  addEventListener("mousemove", e => {
+    x = e.clientX; y = e.clientY;
+    document.documentElement.classList.add("sword-on");
+    sword.classList.toggle("hot", !!e.target.closest("a, button, .slot .flip"));
+    if (!queued) { queued = true; requestAnimationFrame(place); }
+  });
+  document.addEventListener("mouseleave", () => document.documentElement.classList.remove("sword-on"));
+  addEventListener("mousedown", () => {
+    sword.classList.remove("swing"); void sword.offsetWidth; sword.classList.add("swing");
+    const arc = document.createElement("div");
+    arc.className = "slash"; arc.setAttribute("aria-hidden","true"); arc.innerHTML = SLASH;
+    arc.style.left = (x + 20) + "px"; arc.style.top = (y + 20) + "px";   // centered on the grip
+    document.body.appendChild(arc);
+    arc.addEventListener("animationend", () => arc.remove());
+  });
+  sword.addEventListener("animationend", () => sword.classList.remove("swing"));
+}
 </script>
 </body>
 </html>
